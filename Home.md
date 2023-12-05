@@ -8,7 +8,8 @@
 
 ## Предварительные условия
 * Поток данных, куда вы можете добавлять [задания](https://docs.monq.ru/docs/guide/data-collect/data-streams#задания);
-* Установленный агент [подключенный](https://docs.monq.ru/docs/guide/data-collect/monq-agent/#подключение-агента) к вашему потоку данных;
+* Установленный **Monq Agent** версии 1.4.0 или новее. Чтобы узнать версию агента выполните консольную команду `monq-agent --version`. Актуальную версию можно установить из раздела [Агенты -> Установка](https://docs.monq.ru/docs/guide/data-collect/monq-agent/#установка).
+* **Monq Agent** должен быть [подключен](https://docs.monq.ru/docs/guide/data-collect/monq-agent/#подключение-агента) к вашему потоку данных;
 * Установленная платформа [Visual Studio](https://visualstudio.microsoft.com) или [Visual Studio Code](https://code.visualstudio.com) с установленным пакетом [C# Dev Kit](https://marketplace.visualstudio.com/items?itemName=ms-dotnettools.csdevkit);
 * [Пакет SDK для .NET 7](https://dotnet.microsoft.com/en-us/download/dotnet/7.0).
 
