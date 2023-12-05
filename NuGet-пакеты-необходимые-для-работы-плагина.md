@@ -5,7 +5,7 @@
 
 После того как вы установили пакет `Monq.Plugins.Abstractions`, его надо исключить из публикации. Для этого откройте файл проекта *.csproj и укажите свойства `Private = false` и `ExcludeAssets = runtime` для этого пакета.
 ``` xml
-    <PackageReference Include="Monq.Plugins.Abstractions" Version="1.5.0">
+    <PackageReference Include="Monq.Plugins.Abstractions" Version="2.0.0">
       <Private>false</Private>
       <ExcludeAssets>runtime</ExcludeAssets>
     </PackageReference>
@@ -23,7 +23,7 @@
 ## Список NuGet пакетов используемых **Monq Agent'ом**.
 | Название | Версия |
 |---|---|
-| Monq.Plugins.Abstractions | 1.5.0 |
+| Monq.Plugins.Abstractions | 2.0.0 |
 | Mapster | 7.4.0 |
 | Microsoft.AspNetCore.SignalR.Client | 7.0.11 |
 | Microsoft.AspNetCore.SignalR.Protocols.NewtonsoftJson | 7.0.11|
