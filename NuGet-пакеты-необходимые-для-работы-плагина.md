@@ -1,21 +1,23 @@
-Основным пакетом необходимым для создания плагина является `Monq.Plugins.Abstractions`. Его можно установить следующим образом:
+Основной пакет для пользовательского плагина — `Monq.Plugins.Abstractions`. Версия пакета должна совпадать с контрактом установленной версии агента. Для текущего API 4.0 используется:
 
-* [Установка NuGet пакетов в Visual Studio](https://learn.microsoft.com/ru-ru/nuget/consume-packages/install-use-packages-visual-studio).
-* [Установка NuGet пакетов в Visual Studio Code](https://bobbyhadz.com/blog/vscode-install-nuget-package).
+Инструкции по установке пакетов: [Visual Studio](https://learn.microsoft.com/ru-ru/nuget/consume-packages/install-use-packages-visual-studio) и [Visual Studio Code](https://bobbyhadz.com/blog/vscode-install-nuget-package).
 
-После того, как вы установили пакет `Monq.Plugins.Abstractions`, его надо исключить из публикации. Для этого откройте файл проекта *.csproj и укажите свойства `Private = false` и `ExcludeAssets = runtime` для этого пакета.
-``` xml
-    <PackageReference Include="Monq.Plugins.Abstractions" Version="3.0.0">
-      <Private>false</Private>
-      <ExcludeAssets>runtime</ExcludeAssets>
-    </PackageReference>
-```
-> [!IMPORTANT]
-> Если ваш пользовательский плагин использует какие-нибудь из пакетов .NET и при подключении плагина возникает ошибка несовместимости версий, то их также необходимо исключить из публикации. Укажите свойства Private = false и ExcludeAssets = runtime для всех таких пакетов. При этом версию конфликтных пакетов в плагине лучше указывать без минорного и патч-компонента: ✅8.0.0 ❌8.1.1
-
-``` xml
-<PackageReference Include="*название пакета*" Version="*версия пакета*">
+```xml
+<PackageReference Include="Monq.Plugins.Abstractions" Version="4.0.0-rev-36038457687">
   <Private>false</Private>
   <ExcludeAssets>runtime</ExcludeAssets>
 </PackageReference>
 ```
+
+`Private=false` и `ExcludeAssets=runtime` не позволяют публиковать рядом с плагином собственную копию контракта, который уже загружен агентом.
+
+Если дополнительный пакет также поставляется вместе с агентом и возникает конфликт версий, исключите его runtime-assets тем же способом:
+
+```xml
+<PackageReference Include="Package.Name" Version="10.0.0">
+  <Private>false</Private>
+  <ExcludeAssets>runtime</ExcludeAssets>
+</PackageReference>
+```
+
+Обычные прикладные зависимости плагина исключать из публикации не нужно.
