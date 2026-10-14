@@ -120,7 +120,7 @@ name: System Metrics Gathering Task
 jobs:
 - name: System Metrics Gathering Job
   steps:
-  - plugin: systemMetricsPlugin
+  - plugin: systemMetrics
     with:
       customFields:
         source: system-metrics
