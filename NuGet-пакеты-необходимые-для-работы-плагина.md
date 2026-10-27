@@ -3,7 +3,7 @@
 Инструкции по установке пакетов: [Visual Studio](https://learn.microsoft.com/ru-ru/nuget/consume-packages/install-use-packages-visual-studio) и [Visual Studio Code](https://bobbyhadz.com/blog/vscode-install-nuget-package).
 
 ```xml
-<PackageReference Include="Monq.Plugins.Abstractions" Version="4.0.0-rev-36038457687">
+<PackageReference Include="Monq.Plugins.Abstractions" Version="4.0.0">
   <Private>false</Private>
   <ExcludeAssets>runtime</ExcludeAssets>
 </PackageReference>
